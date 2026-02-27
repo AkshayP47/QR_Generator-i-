@@ -2,7 +2,8 @@ const textEl = document.getElementById("text");
 const generateBtn = document.getElementById("generate");
 const qrImg = document.getElementById("qrimg");
 const downloadLink = document.getElementById("download");
-
+const API_URL = "https://qr-gen-api.onrender.com/api/qr";
+// ...existing code...
 async function generate() {
     const text = textEl.value.trim();
     if (!text) {
