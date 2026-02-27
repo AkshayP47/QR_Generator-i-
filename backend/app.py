@@ -4,9 +4,13 @@ import qrcode
 from PIL import Image
 import io, base64
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='../client', static_url_path='')
 CORS(app)
+from flask import send_from_directory
 
+@app.route('/')
+def serve_frontend():
+    return send_from_directory(app.static_folder, 'index.html')
 
 @app.route('/api/qr', methods=['POST'])
 def generate_qr():
