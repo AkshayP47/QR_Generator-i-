@@ -2,7 +2,7 @@ const textEl = document.getElementById("text");
 const generateBtn = document.getElementById("generate");
 const qrImg = document.getElementById("qrimg");
 const downloadLink = document.getElementById("download");
-const API_URL = "https://qr-gen-api.onrender.com/api/qr";
+// const API_URL = "https://qr-gen-api.onrender.com/api/qr";
 // ...existing code...
 async function generate() {
     const text = textEl.value.trim();
@@ -22,7 +22,7 @@ async function generate() {
     generateBtn.textContent = "Generating...";
 
     try {
-        const res = await fetch("http://127.0.0.1:5000/api/qr", {
+        const res = await fetch("/api/qr", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
